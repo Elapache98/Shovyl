@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shovel Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero" data-shovel-source="styles.css:.hero" data-shovel-tag="header">
+        <div class="hero__inner">
+          <p class="hero__eyebrow" data-shovel-source="styles.css:.hero__eyebrow" data-shovel-tag="p">
+            Shovel demo
+          </p>
+          <h1 class="hero__title" data-shovel-source="styles.css:.hero__title" data-shovel-tag="h1">
+            Visual QA to PR pipeline
+          </h1>
+          <p class="hero__description" data-shovel-source="styles.css:.hero__description" data-shovel-tag="p">
+            Click any element to open the editor, or use the shovel button in the bottom-right corner.
+            Changes map back to <code>styles.css</code>.
+          </p>
+          <button type="button" class="hero__cta" data-shovel-source="styles.css:.hero__cta" data-shovel-tag="button">
+            Get started
+          </button>
+        </div>
+      </header>
+
+      <section class="cards">
+        <article class="card" data-shovel-source="styles.css:.card" data-shovel-tag="article">
+          <h2 class="card__title" data-shovel-source="styles.css:.card__title" data-shovel-tag="h2">
+            Primary card
+          </h2>
+          <p class="card__description" data-shovel-source="styles.css:.card__description" data-shovel-tag="p">
+            Edit padding, colors, and spacing visually — changes map back to styles.css.
+          </p>
+          <button type="button" class="card__button" data-shovel-source="styles.css:.card__button" data-shovel-tag="button">
+            Learn more
+          </button>
+        </article>
+
+        <article class="card card--accent" data-shovel-source="styles.css:.card--accent" data-shovel-tag="article">
+          <h2 class="card__title" data-shovel-source="styles.css:.card--accent .card__title" data-shovel-tag="h2">
+            Accent card
+          </h2>
+          <p class="card__description" data-shovel-source="styles.css:.card--accent .card__description" data-shovel-tag="p">
+            All styles live in styles.css. No inline styles, no utility classes in markup.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

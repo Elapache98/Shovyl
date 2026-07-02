@@ -1,0 +1,13 @@
+{
+  "name": "shovel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual QA to PR pipeline — vanilla HTML, CSS, and JS",
+  "scripts": {
+    "dev": "vite",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "vite": "^6.0.3"
+  }
+}

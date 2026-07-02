@@ -1,0 +1,25 @@
+{
+  "name": "@shovel/overlay",
+  "version": "0.1.0",
+  "description": "Visual editor overlay for Shovel staging pages",
+  "type": "module",
+  "main": "./dist/shovel-overlay.js",
+  "exports": {
+    ".": {
+      "import": "./dist/shovel-overlay.js"
+    },
+    "./style.css": "./dist/shovel-overlay.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prebuild": "node scripts/generate-styles.js"
+  },
+  "dependencies": {
+    "@shovel/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "license": "MIT"
+}

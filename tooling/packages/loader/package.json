@@ -1,0 +1,26 @@
+{
+  "name": "@shovel/loader",
+  "version": "0.1.0",
+  "description": "Boot script for Shovel on staging pages",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./shovel.js": {
+      "import": "./dist/shovel.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@shovel/overlay": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "license": "MIT"
+}
