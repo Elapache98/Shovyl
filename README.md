@@ -2,6 +2,8 @@
 
 Visual QA to PR pipeline for designers and engineers. **Three files. No build step.**
 
+**Integrating Shovel into another codebase?** See [docs/SHOVEL_INTEGRATION.md](docs/SHOVEL_INTEGRATION.md) (agent-oriented how-to + Cursor rule template).
+
 ## Project structure
 
 ```
@@ -66,4 +68,3 @@ Add to any HTML element you want editable:
 ## React / Vite teams
 
 The previous monorepo packages (`@shovel/babel-plugin`, `@shovel/vite-plugin`) for auto-stamping JSX live in [`tooling/`](tooling/) for framework integrations. The vanilla demo above does not need them.
-# shovel
