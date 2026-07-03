@@ -10,7 +10,7 @@ Use this document when integrating **Shovel** into another codebase via the **va
 ## What Shovel needs to work
 
 1. **`index.js`** — editor overlay, live preview, GitHub PR flow (self-booting IIFE)
-2. **Shovel editor CSS** — all rules under `/* Shovel editor UI */` in `styles.css` (classes prefixed with `.shovel-`)
+2. **`index.css`** — Shovel editor UI styles (all `.shovel-*` rules)
 3. **Stamped elements** — at least one element with `data-shovel-source`
 4. **Matching CSS rules** — the stamped selector must exist as a rule block in the referenced CSS file
 
@@ -24,8 +24,8 @@ Copy this checklist and mark items as you go:
 
 ```
 [ ] 1. Copy index.js into the target project (e.g. public/shovel/index.js)
-[ ] 2. Extract Shovel CSS into a dedicated file (e.g. public/shovel/shovel.css)
-[ ] 3. Link shovel.css in the HTML layout (or main template)
+[ ] 2. Copy index.css into the target project (e.g. public/shovel/index.css)
+[ ] 3. Link index.css in the HTML layout (or main template)
 [ ] 4. Load index.js as a module before </body>
 [ ] 5. Add data-shovel-source to editable elements
 [ ] 6. Verify each data-shovel-source points to a real CSS rule in the repo
@@ -43,11 +43,11 @@ From the Shovel repo root, copy:
 | Source | Suggested target in other project |
 |--------|-----------------------------------|
 | `index.js` | `public/shovel/index.js` or `static/shovel/index.js` |
-| `styles.css` (Shovel section only, lines from `/* Shovel editor UI */` to end) | `public/shovel/shovel.css` |
+| `index.css` | `public/shovel/index.css` or `static/shovel/index.css` |
 
-**Do not** copy the demo page styles (`.hero`, `.card`, etc.) unless the target project needs them.
+**Do not** copy `styles.css` unless the target project needs the Shovel demo page styles.
 
-`index.js` is a single self-contained file (~500 lines). It has **no imports** and boots automatically on `DOMContentLoaded`.
+`index.js` is a single self-contained file. It has **no imports** and boots automatically on `DOMContentLoaded`.
 
 ---
 
@@ -57,7 +57,7 @@ Add to the main HTML template (or root layout component's static HTML shell):
 
 ```html
 <!-- Shovel editor styles (required) -->
-<link rel="stylesheet" href="/shovel/shovel.css" />
+<link rel="stylesheet" href="/shovel/index.css" />
 
 <!-- Optional: pre-fill GitHub settings -->
 <script>
@@ -199,7 +199,7 @@ Follow steps above directly. Simplest integration path.
 
 ### Vite / any bundler
 
-- Place `index.js` and `shovel.css` in `public/` so they are served as static assets at `/shovel/...`
+- Place `index.js` and `index.css` in `public/` so they are served as static assets at `/shovel/...`
 - Use `type="module"` script tag
 - Gate behind `SHOVEL_STAGING=true` for non-production builds
 
@@ -221,7 +221,7 @@ For automatic JSX stamping, Shovel has optional tooling in `Shovel/tooling/` (`@
 
 ### Next.js / App Router
 
-- Put `index.js` + `shovel.css` in `public/shovel/`
+- Put `index.js` + `index.css` in `public/shovel/`
 - Add `<link>` and `<script>` in `app/layout.tsx` only when `process.env.SHOVEL_STAGING === 'true'`
 - Stamp elements in server or client components via `data-shovel-source`
 
@@ -245,7 +245,7 @@ After integration, confirm:
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | No shovel button | No `data-shovel-source` on page | Stamp at least one element |
-| Broken/unstyled panel | Missing `shovel.css` | Link the Shovel editor CSS |
+| Broken/unstyled panel | Missing `index.css` | Link the Shovel editor CSS |
 | Element not selectable | Missing/wrong `data-shovel-source` | Check attribute on element or ancestor |
 | PR fails: selector not found | Selector doesn't exist in CSS file | Add the CSS rule or fix the selector string |
 | PR fails: file not found | Wrong file path in `data-shovel-source` | Use repo-root-relative path matching GitHub |
@@ -259,14 +259,14 @@ After integration, confirm:
 When copying from Shovel, treat `index.js` as a vendored file. Prefer:
 
 - Config via `window.__SHOVEL_CONFIG`
-- Styling via `shovel.css` overrides (if needed)
+- Styling via `index.css` overrides (if needed)
 - Stamping via HTML/JSX attributes
 
 ---
 
 ## Minimal end-to-end example
 
-**`public/shovel/shovel.css`** — copy Shovel editor UI section from Shovel `styles.css`
+**`public/shovel/index.css`** — copy Shovel `index.css`
 
 **`public/shovel/index.js`** — copy Shovel `index.js`
 
@@ -277,7 +277,7 @@ When copying from Shovel, treat `index.js` as a vendored file. Prefer:
 <html lang="en">
   <head>
     <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/shovel/shovel.css" />
+    <link rel="stylesheet" href="/shovel/index.css" />
   </head>
   <body>
     <button
@@ -314,7 +314,7 @@ When copying from Shovel, treat `index.js` as a vendored file. Prefer:
 When asked to integrate Shovel into a codebase:
 
 1. Locate the project's CSS files and main HTML/layout entry point.
-2. Copy `index.js` and Shovel editor CSS from the Shovel repo into `public/shovel/` (or equivalent static dir).
+2. Copy `index.js` and `index.css` from the Shovel repo into `public/shovel/` (or equivalent static dir).
 3. Link CSS + script in the layout; gate behind staging env.
 4. Add `data-shovel-source="<css-file>:<selector>"` to elements that map to real CSS rules.
 5. Verify selectors exist in the referenced CSS files.

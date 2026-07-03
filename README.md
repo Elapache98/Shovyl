@@ -1,6 +1,6 @@
 # Shovel
 
-Visual QA to PR pipeline for designers and engineers. **Three files. No build step.**
+Visual QA to PR pipeline for designers and engineers. **Four files. No build step.**
 
 **Integrating Shovel into another codebase?** See [docs/SHOVEL_INTEGRATION.md](docs/SHOVEL_INTEGRATION.md) (agent-oriented how-to + Cursor rule template).
 
@@ -9,7 +9,8 @@ Visual QA to PR pipeline for designers and engineers. **Three files. No build st
 ```
 Shovel/
   index.html   ← page markup (add data-shovel-source on elements)
-  styles.css   ← all page + editor styles
+  styles.css   ← demo page styles
+  index.css    ← Shovel editor UI styles
   index.js     ← Shovel editor + GitHub PR logic
 ```
 
@@ -31,7 +32,7 @@ Open http://localhost:5173 if the browser didn’t open on its own.
 
 **Markup** — [`index.html`](index.html)
 
-**Styles** — [`styles.css`](styles.css)
+**Styles** — [`styles.css`](styles.css) (demo page) and [`index.css`](index.css) (Shovel editor UI)
 
 Each editable element has a `data-shovel-source` attribute pointing to its CSS rule:
 
