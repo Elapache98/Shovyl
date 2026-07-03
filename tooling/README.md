@@ -7,4 +7,4 @@ For **React + Vite** teams that want automatic `data-shovel-source` stamping on 
 - `packages/core` — AST rewriting for JSX/TSX source files
 - `packages/overlay` / `packages/loader` — earlier modular versions (superseded by root `index.js` for vanilla)
 
-The main Shovel demo is the three files at the repo root: `index.html`, `styles.css`, `index.js`.
+The main Shovel demo is at the repo root: `index.html`, `styles.css` (demo page), `index.css` (editor UI), `index.js`.
