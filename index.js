@@ -189,7 +189,10 @@
       '    <section class="shovel-section shovel-selection-wrap">' +
       '      <details class="shovel-details" hidden>' +
       '        <summary class="shovel-details__summary">' +
-      '          <span>Element details</span>' +
+      '          <span class="shovel-details__label">' +
+      '            <span>Element details</span>' +
+      '            <span class="shovel-details__tag"></span>' +
+      "          </span>" +
       '          <svg class="shovel-details__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
       '            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>' +
       "          </svg>" +
@@ -219,6 +222,7 @@
     const closeBtn = host.querySelector(".shovel-close");
     const selectionEl = host.querySelector(".shovel-selection");
     const selectionDetails = host.querySelector(".shovel-details");
+    const selectionTagBadge = host.querySelector(".shovel-details__tag");
     const propsEl = host.querySelector(".shovel-props");
     const cssStatusEl = host.querySelector(".shovel-css-status");
     const githubStatusEl = host.querySelector(".shovel-github-status");
@@ -282,6 +286,7 @@
       selectionDetails.hidden = true;
       selectionDetails.open = false;
       selectionEl.innerHTML = "";
+      if (selectionTagBadge) selectionTagBadge.textContent = "";
     }
 
     function findStampedElement(target) {
@@ -352,8 +357,18 @@
 
       const tag = el.getAttribute("data-shovel-tag") || el.tagName.toLowerCase();
       selectionDetails.hidden = false;
+      if (selectionTagBadge) selectionTagBadge.textContent = "<" + tag + ">";
       selectionEl.innerHTML =
-        '<div class="shovel-meta"><code>&lt;' + tag + "&gt;</code><code class=\"shovel-source\">" + escapeHtml(selectedSource || "") + "</code></div>";
+        '<div class="shovel-meta">' +
+        '  <div class="shovel-meta__row">' +
+        '    <span class="shovel-meta__label">Tag</span>' +
+        "    <code>&lt;" + tag + "&gt;</code>" +
+        "  </div>" +
+        '  <div class="shovel-meta__row">' +
+        '    <span class="shovel-meta__label">Source</span>' +
+        '    <code class="shovel-source">' + escapeHtml(selectedSource || "") + "</code>" +
+        "  </div>" +
+        "</div>";
 
       renderPropertyEditors();
       setCssStatus("Editing selected element. Changes preview live on the page.");
